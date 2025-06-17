@@ -91,4 +91,12 @@ It is not working so well in DIPC because some X-11 dependencies are not install
       The JSON is generated as the prfprepare.json, it is for all tasks, and uses the `prepare_prf/01_prepare_prf_subses_json.py`
     
        
+# Special note for writing some fields in all JSON
+
+In some of the JSONs we might want to write multiple sessions or tasks in the field, the general rules are:
+
+1. to have multiple sessions, do this: "[02, 03, 04]" (the "" needs to be outside of the [] list)
+    This is particularly for prf-analyze and prf-prepare
+
+2. for prfresult: both "[bar ,wedge]" and ["bar", "wedge"] should be working
 
