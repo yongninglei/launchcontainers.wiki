@@ -8,8 +8,7 @@ FMRI RET analysis is with 3 containers: prfprepare, prfanalyze, and prfresult.
 
     - prfprepare.json
        
-        To generate the prfprepare.json for batch processing, use the code `gen_subses_json.py` to generate the `task_sub-xx_ses-xx.json` under 
-       `code/prfprepare_jsons`
+        To generate the prfprepare.json for batch processing, use the code `prepare_prf/01_prepare_prf_subses_json.py` to generate the `task_sub-xx_ses-xx.json` under `code/prfprepare_jsons`
 
         Inside the prfprepare.json, the fmriprep and freesurfer directories were being specified
 
@@ -36,7 +35,7 @@ FMRI RET analysis is with 3 containers: prfprepare, prfanalyze, and prfresult.
 
     - ret_log.mat
 
-        ret_log.mat (example: `sub-02_ses-06_task-retRW_run-01_params.mat -> 20250306T144440.mat`) is from the experiment PC under `toolboxes/BCBLViennaSoft/measurementlaptop/log`, remembered to upload them, put it under `BIDS/sourcedata/sub-xx/ses-xx`, and run `prepare_prf/prepare_prf_log.py` to create a symbolic link to the ret_log.mat with a BIDS-like name
+        ret_log.mat (example: `sub-02_ses-06_task-retRW_run-01_params.mat -> 20250306T144440.mat`) is from the experiment PC under `toolboxes/BCBLViennaSoft/measurementlaptop/log`, remembered to upload them, put it under `BIDS/sourcedata/sub-xx/ses-xx`, and run `prepare_prf/02_prepare_prf_log.py` to create a symbolic link to the ret_log.mat with a BIDS-like name
 
 
 
@@ -46,6 +45,50 @@ FMRI RET analysis is with 3 containers: prfprepare, prfanalyze, and prfresult.
 
 
 
+## To launch the prfanalyze-vista:
 
+Once the prfprepare is successfully finished, things for prfanalyze are easy, just need to prepare the task-specific JSON file, in the JSON file specify the subjectName, sessionName, tasks, and the pipeline will run. 
+
+The only note is that the prfanalyze takes a long time on CPU computing, for 2 runs, it will take 12 hours more or less.
+
+- Input 
+
+    - task_prfanalyze.json 
+
+       Use `prepare_prf/01_prepare_prf_subses_json.py` to generate it
+
+       In the JSON, it will have only one task, prfprepare analysis name, and sub and ses name.
+
+       An example JSON looks like this:
+
+>        # cat code/prfanalyze-vista_jsons/retRW_sub-02_ses-07.json 
+> {
+>     "subjectName": "02",
+>     "sessionName": "07",
+>     "tasks": "retRW",
+>     "isPRFSynthData": false,
+>     "options": {
+>         "prfprepareAnalysis": "01",
+>         "model": "one gaussian",
+>         "grid": false,
+>         "wsearch": "5",
+>         "detrend": 1,
+>         "keepAllPoints": false,
+>         "numberStimulusGridPoints": 101
+>     },
+>     "stimulus": {
+>         "stimulus_diameter": 18
+>     }
+
+## To launch the prfresult:
+
+It is not working so well in DIPC because some X-11 dependencies are not installed correctly. I simply moved everything back to BCBL and ran prfresult there. 
+
+- Input 
+
+    - prfresult.json
+
+      The JSON is generated as the prfprepare.json, it is for all tasks, and uses the `prepare_prf/01_prepare_prf_subses_json.py`
+    
        
 
