@@ -6,11 +6,15 @@ FMRI RET analysis is with 3 containers: prfprepare, prfanalyze, and prfresult.
 
 - Input:
 
+    - BIDS sub-/ses- dir
+
+         For some reason, the prfprepare is reading the BIDS sub- ses- dir, so the task name should be consistent.
+
     - prfprepare.json
        
-        To generate the prfprepare.json for batch processing, use the code `prepare_prf/01_prepare_prf_subses_json.py` to generate the `task_sub-xx_ses-xx.json` under `code/prfprepare_jsons`
+         To generate the prfprepare.json for batch processing, use the code `prepare_prf/01_prepare_prf_subses_json.py` to generate the `task_sub-xx_ses-xx.json` under `code/prfprepare_jsons`
 
-        Inside the prfprepare.json, the fmriprep and freesurfer directories were being specified
+         Inside the prfprepare.json, the fmriprep and freesurfer directories were being specified
 
         - fMRIprep dir
 
