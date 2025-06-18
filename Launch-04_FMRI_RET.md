@@ -93,10 +93,15 @@ It is not working so well in DIPC because some X-11 dependencies are not install
        
 # Special note for writing some fields in all JSON
 
-In some of the JSONs we might want to write multiple sessions or tasks in the field, the general rules are:
+## JSON writing
 
-1. to have multiple sessions, do this: "[02, 03, 04]" (the "" needs to be outside of the [] list)
+In some of the JSONs, we might want to write multiple sessions or tasks in the field, the general rules are:
+
+1. To have multiple sessions, do this: "[02, 03, 04]" (the "" needs to be outside of the [] list)
     This is particularly for prf-analyze and prf-prepare
 
-2. for prfresult: both "[bar ,wedge]" and ["bar", "wedge"] should be working
+2. For prfresult: both "[bar ,wedge]" and ["bar", "wedge"] should be working
 
+## rename for word_center session
+
+There is a `prepare_prf/rename_fixret_fname.sh` script for renaming the BIDS, and fMRIprep task- filed, because the sequence task field was the same for all session, right now it is manual, it should be automatic, it should be able to read from BIDS/sourcedata/vistadisplog, and rename the corresponding part automatically, will generate the code in the future.
